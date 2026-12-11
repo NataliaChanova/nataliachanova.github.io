@@ -20,6 +20,20 @@
             border-radius: 8px;
             box-shadow: 0 2px 8px rgba(0,0,0,0.05);
         }
+        figure {
+            margin: 0 0 20px 0;
+        }
+        figure img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #dde2e8;
+            border-radius: 4px;
+        }
+        figcaption {
+            font-size: 0.9em;
+            color: #444;
+            margin-top: 6px;
+        }
         .week {
             border-left: 4px solid #1f3c88;
             padding-left: 15px;
@@ -49,78 +63,84 @@
     <ul>
         <li>Study literature related to the UBAL model and biologically inspired learning.</li>
         <li>Study convolutional neural networks and computer vision methods.</li>
-        <li>Analyze and test the existing UBAL implementation.</li>
+        <li>Analyze and test the existing UBAL implementation on benchmark data (MNIST).</li>
+        <li>Design and implement a convolutional version of UBAL, including a reverse (transposed) convolution for the backward direction.</li>
+        <li>Study the properties and hyperparameters (&beta;, &gamma;, learning rate) of the fully connected and the convolutional model.</li>
+        <li>Experimentally evaluate both versions, compare them and discuss the results (robustness to seeds and noise, harder datasets such as CIFAR-10).</li>
     </ul>
 </div>
 
 <div class="section">
-    <h2>Weekly progress</h2>
+    <h2>Monthly progress</h2>
 
     <div class="week">
-        <h3>23. 2. – 1. 3.</h3>
+        <h3>February &ndash; March</h3>
         <ul>
-            <li>Preparing plan for the thesis with the supervisor.</li>
+            <li>Preparing the plan for the thesis with the supervisor.</li>
+            <li>Searching for and studying literature about the UBAL model, biologically inspired learning and computer vision.</li>
         </ul>
     </div>
 
     <div class="week">
-        <h3>2. 3. – 15. 3.</h3>
+        <h3>April</h3>
         <ul>
-            <li>Searching for literature about the UBAL model and computer vision. </li>
-        </ul>
-    </div>
-
-    <div class="week">
-        <h3>16. 3. – 22. 3.</h3>
-        <ul>
-            <li>Studying the UBAL model and computer vision literature.</li>
-        </ul>
-    </div>
-
-    <div class="week">
-        <h3>23. 3. – 12. 4.</h3>
-        <ul>
-            <li>Creating a fork of the original repository.</li>
-            <li>Setting up the development environment.</li>
+            <li>Creating a fork of the original repository and setting up the development environment.</li>
             <li>Studying the codebase of the repository.</li>
             <li>Modified the code to support CPU execution instead of CUDA-only execution.</li>
+            <li>Running the code of the repository, testing it and analyzing the results of the tests.</li>
+            <li>Preparing the LaTeX template for the thesis.</li>
         </ul>
     </div>
 
     <div class="week">
-        <h3>13. 4. – 26. 4.</h3>
+        <h3>May</h3>
         <ul>
-            <li>Running the code of the repository and testing it.</li>
-            <li>Analyzing the results of the tests.</li>
+            <li>Preparing and giving the presentation of my work at the seminar (15. 5.).</li>
         </ul>
     </div>
 
     <div class="week">
-        <h3>27. 4. – 3. 5.</h3>
+        <h3>June &ndash; September</h3>
         <ul>
-            <li>Preparing LaTeX template for the thesis.</li>
+            <li>Studying further literature: alternatives to backpropagation on harder datasets, convolutional networks and transposed convolution.</li>
         </ul>
     </div>
 
     <div class="week">
-        <h3>4. 5. – 15. 5.</h3>
+        <h3>October &ndash; November</h3>
         <ul>
-            <li>Preparing presentation of my work at the seminar.</li>
-            <li>Presentation of my work at the seminar.</li>
+            <li>Writing Chapter 2 of the thesis (biological and theoretical background).</li>
+            <li>Running the fully connected UBAL baseline on MNIST with perceptual labels (see results below).</li>
         </ul>
     </div>
+
+    <div class="week">
+        <h3>December</h3>
+        <ul>
+            <li>First baseline of the convolutional UBAL on MNIST.</li>
+            <li>Draft of Chapter 5 (experiments and results) and the structure of the whole thesis.</li>
+            <li>Pre-defence presentation.</li>
+        </ul>
+    </div>
+</div>
 
 <div class="section">
-    <h2>Technologies</h2>
-    <ul>
-        <li>Python</li>
-        <li>PyTorch</li>
-        <li>NumPy</li>
-        <li>GitHub</li>
-        <li>LaTeX</li>
-    </ul>
+    <h2>Results so far</h2>
+    <p>Baseline of the fully connected UBAL (784&ndash;1800&ndash;15 network, sigmoid units, perceptual 5&times;3 binary labels as targets, 120 epochs) trained on MNIST.</p>
+
+    <figure>
+        <img src="images/single_net_plot.1793723426.png" alt="Learning curves of the fully connected UBAL: training accuracy, validation accuracy and backward accuracy over 120 epochs">
+        <figcaption><strong>Learning curves.</strong> Blue: training accuracy, orange: validation accuracy, green: accuracy of the images generated by the backward pass. Training accuracy rises from about 62&nbsp;% to about 95&nbsp;% and validation accuracy from about 79&nbsp;% to about 93&nbsp;%. The backward accuracy is mostly 1.0 with occasional short dips.</figcaption>
+    </figure>
+
+    <figure>
+        <img src="images/hids1800_lr0.1_beta2f1.0_120epcs.1793723424.png" alt="Digits 0 to 9 generated by the backward pass of the trained UBAL network from their labels">
+        <figcaption><strong>Generated digits.</strong> Images produced by the backward pass of the trained network from the label of each class. The network was trained only to classify, yet the backward direction produces recognisable digits.</figcaption>
+    </figure>
+
+    <p>The first convolutional baseline reaches about 82&nbsp;% accuracy, but its backward pass does not generate recognisable digits yet. Next steps: runs with multiple seeds, noise robustness, hyperparameter sensitivity, ablations and CIFAR-10.</p>
 </div>
-    
+
 <div class="section">
     <h2>Resources</h2>
     <p><a href="https://dl.acm.org/doi/abs/10.1145/3372422.3372443" target="_blank"><strong>Kristína Malinovská, Ľudovít Malinovský, Pavel Krsek, Svatopluk Kraus, and Igor
@@ -139,7 +159,7 @@ Cambridge, MA, USA, 2000.</strong></a></p>
 
 <div class="section">
     <h2>Thesis</h2>
-    <a href="https://drive.google.com/file/d/1YGrmUK4c0ccgooNDdBpdTvPHP0Z0AJ6D/view?usp=sharing
+    <a href="https://drive.google.com/file/d/1HWEvKi_b_vrHFqcabIbQk3TGK_iDBOs6/view?usp=sharing
 ">Actual pdf</a>
 </div>
 
@@ -148,9 +168,6 @@ Cambridge, MA, USA, 2000.</strong></a></p>
     <a href="https://github.com/NataliaChanova/convoUBAL">GitHub Repository</a>
 </div>
 
-
-
-</div>
 
 </body>
 </html>
